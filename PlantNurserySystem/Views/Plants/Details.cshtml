@@ -1,0 +1,304 @@
+﻿@model PlantNurserySystem.Models.Plant
+
+@{
+    ViewData["Title"] = "Plant Details";
+}
+
+<style>
+    :root {
+        --primary: #2e7d32;
+        --primary-light: #66bb6a;
+        --primary-dark: #256428;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.82);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+    }
+
+    .details-wrapper {
+        animation: fadeIn 0.45s ease;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--text-main);
+    }
+
+    .page-sub {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+
+    .card-clean {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+    }
+
+    .info-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .info-value {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-main);
+    }
+
+    .badge-status {
+        padding: 8px 14px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        letter-spacing: .5px;
+    }
+
+    .status-ok {
+        background: linear-gradient(135deg, rgba(46,125,50,0.12), rgba(102,187,106,0.08));
+        color: var(--primary);
+        border: 1px solid rgba(46,125,50,0.08);
+    }
+
+    .status-low {
+        background: rgba(245,158,11,0.12);
+        color: #d97706;
+        border: 1px solid rgba(245,158,11,0.15);
+    }
+
+    .btn-primary-clean {
+        height: 48px;
+        border: none;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: linear-gradient(135deg, #2e7d32, #66bb6a);
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+        .btn-primary-clean:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46,125,50,0.2);
+            color: white;
+        }
+
+    .btn-secondary-clean {
+        height: 48px;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: rgba(255,255,255,0.8);
+        border: 1px solid rgba(0,0,0,0.06);
+        color: var(--text-main);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+        .btn-secondary-clean:hover {
+            background: rgba(46,125,50,0.05);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+    .section {
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+    }
+
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media(max-width:768px) {
+
+        .page-title {
+            font-size: 1.6rem;
+        }
+    }
+
+</style>
+
+<div class="container-fluid details-wrapper">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+
+            <div class="page-title">@Model.Name</div>
+
+            <div class="page-sub">
+                Plant ID: #@Model.PlantId.ToString("D4") • @Model.Species
+            </div>
+
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a asp-action="Index" class="btn btn-secondary-clean">
+                ← Back
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.PlantId"
+               class="btn btn-primary-clean">
+                Edit
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="card-clean p-4">
+
+        <!-- STATUS -->
+        <div class="section d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+
+                <div class="info-label">Stock Status</div>
+
+                @{
+                    var isLow = Model.StockQuantity < 10;
+                }
+
+                <span class="badge-status @(isLow ? "status-low" : "status-ok")">
+                    @(isLow ? "Low Stock" : "Available")
+                </span>
+
+            </div>
+
+            <div class="text-end">
+
+                <div class="info-label">Stock Quantity</div>
+
+                <div class="info-value">
+                    @Model.StockQuantity units
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BASIC INFO -->
+        <div class="section">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="info-label">Plant Name</div>
+
+                    <div class="info-value">
+                        @Model.Name
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="info-label">Species</div>
+
+                    <div class="info-value">
+                        @Model.Species
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRICING -->
+        <div class="section">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="info-label">Price</div>
+
+                    <div class="info-value" style="color: var(--primary);">
+                        ₱@Model.Price.ToString("N2")
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUPPLIER -->
+        <div>
+
+            <div class="info-label mb-2">
+                Supplier
+            </div>
+
+            @if (Model.Supplier != null)
+            {
+                <div class="info-value">
+                    @Model.Supplier.Name
+                </div>
+
+                <div class="text-muted small mt-1">
+                    Supplier ID: SUP-@Model.SupplierId.ToString("D3")
+                </div>
+            }
+            else
+            {
+                <div class="text-muted">
+                    No supplier assigned
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,311 @@
+﻿@model PlantNurserySystem.Models.Customer
+
+@{
+    ViewData["Title"] = "Update Customer";
+}
+
+<style>
+    :root {
+        --primary: #2e7d32;
+        --primary-light: #66bb6a;
+        --primary-dark: #256428;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.82);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+    }
+
+    .page-wrapper {
+        animation: fadeIn 0.45s ease;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--text-main);
+    }
+
+    .page-sub {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+
+    .card-clean {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .id-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(46,125,50,0.08);
+        color: var(--primary);
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 700;
+        border: 1px solid rgba(46,125,50,0.08);
+    }
+
+    .form-section {
+        border-bottom: 1px solid rgba(0,0,0,0.04);
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+    }
+
+    .section-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+    }
+
+    .form-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        height: 52px;
+        border-radius: 14px;
+        border: 1px solid #dfe6e4;
+        background: rgba(255,255,255,0.9);
+        font-size: 14px;
+        padding: 0 18px;
+        transition: all 0.25s ease;
+    }
+
+    textarea.form-control {
+        height: auto;
+        min-height: 110px;
+        padding-top: 14px;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(46,125,50,0.08);
+        background: white;
+    }
+
+    .btn-primary-clean {
+        height: 48px;
+        border: none;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: linear-gradient(135deg,#2e7d32,#66bb6a);
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+        .btn-primary-clean:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46,125,50,0.2);
+            color: white;
+        }
+
+    .btn-secondary-clean {
+        height: 48px;
+        border: 1px solid rgba(0,0,0,0.06);
+        border-radius: 14px;
+        padding: 0 22px;
+        background: rgba(255,255,255,0.75);
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-secondary-clean:hover {
+            background: rgba(46,125,50,0.05);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media(max-width:768px) {
+
+        .page-title {
+            font-size: 1.6rem;
+        }
+
+        .card-clean {
+            border-radius: 20px;
+        }
+    }
+</style>
+
+<div class="container-fluid page-wrapper py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+
+            <div class="page-title">
+                Update Customer
+            </div>
+
+            <div class="page-sub">
+                Modify registered customer information securely
+            </div>
+
+        </div>
+
+        <div class="id-badge">
+
+            <i class="bi bi-person-badge"></i>
+
+            Customer ID #CUST-@Model.CustomerId.ToString("D4")
+
+        </div>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-xl-8 col-lg-9">
+
+            <div class="card-clean p-4 p-md-5">
+
+                <form asp-action="Edit">
+
+                    <input type="hidden" asp-for="CustomerId" />
+
+                    <!-- CUSTOMER -->
+                    <div class="form-section">
+
+                        <div class="section-title">
+                            Customer Identity
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Full Name / Company
+                            </label>
+
+                            <input asp-for="Name"
+                                   class="form-control" />
+
+                        </div>
+
+                    </div>
+
+                    <!-- CONTACT -->
+                    <div class="form-section">
+
+                        <div class="section-title">
+                            Contact Information
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Email Address
+                            </label>
+
+                            <input asp-for="Email"
+                                   type="email"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div>
+
+                            <label class="form-label">
+                                Contact Number
+                            </label>
+
+                            <input asp-for="ContactNumber"
+                                   class="form-control" />
+
+                        </div>
+
+                    </div>
+
+                    <!-- ADDRESS -->
+                    <div>
+
+                        <div class="section-title">
+                            Address Information
+                        </div>
+
+                        <label class="form-label">
+                            Complete Address
+                        </label>
+
+                        <textarea asp-for="Address"
+                                  rows="4"
+                                  class="form-control"></textarea>
+
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="d-flex justify-content-end gap-3 mt-5">
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary-clean">
+
+                            Cancel
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary-clean">
+
+                            <i class="bi bi-check-circle me-2"></i>
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

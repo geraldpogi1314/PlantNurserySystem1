@@ -1,0 +1,101 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "System Error";
+}
+
+<style>
+    .error-container {
+        max-width: 700px;
+        margin: 50px auto;
+    }
+
+    .error-card {
+        border-radius: 20px;
+        border: none;
+        overflow: hidden;
+    }
+
+    .error-header {
+        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+        padding: 3rem 1rem;
+    }
+
+    .error-title {
+        font-weight: 800;
+        letter-spacing: 3px;
+        color: #ffffff;
+        text-transform: uppercase;
+    }
+
+    .request-id-box {
+        background-color: #f1f8e9;
+        border: 1px dashed #2e7d32;
+        padding: 10px;
+        border-radius: 10px;
+        font-family: 'Courier New', Courier, monospace;
+        color: #1b5e20;
+    }
+
+    .btn-home {
+        background-color: #2e7d32;
+        color: white;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 12px 30px;
+        border-radius: 10px;
+        transition: all 0.3s;
+    }
+
+        .btn-home:hover {
+            background-color: #1b5e20;
+            color: white;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container error-container text-center">
+    <div class="card error-card shadow-lg">
+        @* --- BIG LETTER HEADER --- *@
+        <div class="error-header">
+            <div class="mb-3" style="font-size: 3rem;">🍂</div>
+            <h1 class="error-title mb-0">SYSTEM INTERRUPTION</h1>
+            <small class="text-white-50 text-uppercase" style="letter-spacing: 1px;">Plant Nursery Management System</small>
+        </div>
+
+        <div class="card-body p-4 p-lg-5">
+            <h4 class="text-dark fw-bold mb-3">Something didn't quite grow right.</h4>
+            <p class="text-muted mb-4">
+                An error occurred while processing your request. Our digital gardeners have been notified.
+            </p>
+
+            @if (Model.ShowRequestId)
+            {
+                <div class="mb-4">
+                    <span class="text-uppercase small fw-bold text-success d-block mb-2" style="letter-spacing: 1px;">Reference ID</span>
+                    <div class="request-id-box">
+                        @Model.RequestId
+                    </div>
+                </div>
+            }
+
+            <a href="/" class="btn btn-home shadow-sm">Return to Dashboard</a>
+        </div>
+
+        @* --- DEV MODE NOTICE (Humanized) --- *@
+        <div class="card-footer bg-light border-0 p-4">
+            <div class="d-flex align-items-center justify-content-center text-start">
+                <div class="me-3" style="font-size: 1.5rem;">⚙️</div>
+                <div class="small text-muted">
+                    <strong>Technical Note:</strong>
+                    Detailed diagnostic info is hidden for security.
+                    Contact System Admin for log access.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="mt-4 text-muted small text-uppercase" style="letter-spacing: 1px;">
+        Error Code: 500 &bull; Security Protocol Enabled
+    </p>
+</div>

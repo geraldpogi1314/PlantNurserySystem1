@@ -1,0 +1,605 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@model IEnumerable<PlantNurserySystem.Models.Plant>
+
+@{
+    ViewData["Title"] = "Plant Inventory";
+    var userRole = HttpContextAccessor.HttpContext?.Session?.GetString("UserRole") ?? "";
+}
+
+<style>
+
+    :root {
+        --primary: #2e7d32;
+        --primary-light: #66bb6a;
+        --primary-dark: #256428;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.82);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+    }
+
+    /* =========================================================
+               PAGE
+            ========================================================= */
+
+    .inventory-wrapper {
+        animation: fadeIn 0.45s ease;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--text-main);
+    }
+
+    .section-sub {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+
+    /* =========================================================
+               GLASS CARD
+            ========================================================= */
+
+    .card-clean {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    /* =========================================================
+               BUTTON
+            ========================================================= */
+
+    .btn-primary-clean {
+        height: 48px;
+        border: none;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: linear-gradient( 135deg, #2e7d32, #66bb6a );
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+        .btn-primary-clean:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46,125,50,0.2);
+            color: white;
+        }
+
+    /* =========================================================
+               STATS
+            ========================================================= */
+
+    .stat-box {
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.75);
+        border: 1px solid rgba(255,255,255,0.5);
+        padding: 24px;
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+    }
+
+        .stat-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient( 90deg, #2e7d32, #66bb6a );
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+    .stat-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--text-main);
+        letter-spacing: -1px;
+    }
+
+    /* =========================================================
+               SEARCH
+            ========================================================= */
+
+    .search-card {
+        padding: 22px;
+    }
+
+    .form-control {
+        height: 50px;
+        border-radius: 14px;
+        border: 1px solid #dfe6e4;
+        background: rgba(255,255,255,0.9);
+        font-size: 14px;
+        padding: 0 18px;
+        transition: all 0.25s ease;
+    }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(46,125,50,0.08);
+            background: white;
+        }
+
+    /* =========================================================
+               TABLE
+            ========================================================= */
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: linear-gradient( 180deg, rgba(248,250,249,0.9), rgba(240,245,243,0.9) );
+        }
+
+            .table thead th {
+                font-size: 11px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                font-weight: 700;
+                letter-spacing: 1px;
+                border: none;
+                padding: 18px;
+            }
+
+        .table tbody td {
+            font-size: 14px;
+            padding: 18px;
+            border-color: rgba(0,0,0,0.03);
+            vertical-align: middle;
+        }
+
+        .table tbody tr {
+            transition: all 0.25s ease;
+        }
+
+            .table tbody tr:hover {
+                background: rgba(46,125,50,0.03);
+            }
+
+    /* =========================================================
+               BADGES
+            ========================================================= */
+
+    .badge-id {
+        background: linear-gradient( 135deg, rgba(46,125,50,0.12), rgba(102,187,106,0.08) );
+        color: var(--primary);
+        font-size: 11px;
+        padding: 8px 14px;
+        border-radius: 50px;
+        font-weight: 700;
+        border: 1px solid rgba(46,125,50,0.08);
+    }
+
+    .price-text {
+        color: var(--primary);
+        font-weight: 800;
+    }
+
+    .supplier-text {
+        color: var(--text-muted);
+    }
+
+    /* =========================================================
+               ACTION BUTTONS
+            ========================================================= */
+
+    .action-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.7);
+        border: 1px solid rgba(0,0,0,0.05);
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(46,125,50,0.08);
+            color: var(--primary);
+        }
+
+        .action-btn.delete:hover {
+            background: rgba(239,68,68,0.08);
+            color: #dc2626;
+            border-color: rgba(239,68,68,0.12);
+        }
+
+    /* =========================================================
+               EMPTY STATE
+            ========================================================= */
+
+    .empty-state {
+        padding: 5rem 2rem;
+        text-align: center;
+        color: var(--text-muted);
+    }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: rgba(46,125,50,0.2);
+            margin-bottom: 1rem;
+        }
+
+    /* =========================================================
+               ANIMATION
+            ========================================================= */
+
+    @@keyframes fadeIn {
+
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* =========================================================
+               RESPONSIVE
+            ========================================================= */
+
+    @@media(max-width: 768px) {
+
+        .section-title {
+            font-size: 1.6rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+        }
+
+        .table thead {
+            display: none;
+        }
+
+        .table tbody tr {
+            display: block;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .table tbody td {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 18px;
+        }
+
+        .header-actions {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+        }
+    }
+
+</style>
+
+<div class="container-fluid inventory-wrapper">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+
+            <div class="section-title">
+                Plant Inventory
+            </div>
+
+            <div class="section-sub">
+                Managing @Model.Count() plant records across the nursery system
+            </div>
+
+        </div>
+
+        <div class="header-actions">
+            <a asp-action="Create"
+               class="btn btn-primary-clean">
+
+                <i class="bi bi-plus-lg me-2"></i>
+
+                New Plant
+
+            </a>
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-4 mb-4">
+
+        <!-- SPECIES -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="stat-box">
+
+                <div class="stat-label">
+                    Species Variety
+                </div>
+
+                <div class="stat-value">
+
+                    @Model.Select(p => p.Species).Distinct().Count()
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- STOCK -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="stat-box">
+
+                <div class="stat-label">
+                    Total Stock
+                </div>
+
+                <div class="stat-value">
+
+                    @Model.Sum(p => p.StockQuantity)
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRICE -->
+        <div class="col-lg-4 col-md-12">
+
+            <div class="stat-box">
+
+                <div class="stat-label">
+                    Average Price
+                </div>
+
+                <div class="stat-value">
+
+                    ₱@(Model.Any()
+                                        ? Model.Average(p => p.Price).ToString("N2")
+                                        : "0.00")
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="card-clean search-card mb-4">
+
+        <form asp-action="Index"
+              method="get"
+              class="row g-3">
+
+            <div class="col-md-10">
+
+                <input type="text"
+                       name="searchString"
+                       value="@ViewData["CurrentFilter"]"
+                       class="form-control"
+                       placeholder="Search plants by name, species, or supplier..." />
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button class="btn btn-primary-clean w-100">
+
+                    <i class="bi bi-search me-2"></i>
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="card-clean">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Species</th>
+                        <th>Stock</th>
+                        <th>Price</th>
+                        <th>Supplier</th>
+                        <th class="text-end pe-4">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <!-- ID -->
+                            <td>
+
+                                <span class="badge-id">
+
+                                    #@item.PlantId.ToString("D4")
+
+                                </span>
+
+                            </td>
+
+                            <!-- NAME -->
+                            <td>
+
+                                <span class="fw-semibold">
+
+                                    @item.Name
+
+                                </span>
+
+                            </td>
+
+                            <!-- SPECIES -->
+                            <td class="text-muted">
+
+                                @item.Species
+
+                            </td>
+
+                            <!-- STOCK -->
+                            <td>
+
+                                <span class="fw-semibold">
+
+                                    @item.StockQuantity
+
+                                </span>
+
+                            </td>
+
+                            <!-- PRICE -->
+                            <td>
+
+                                <span class="price-text">
+
+                                    ₱@item.Price.ToString("N2")
+
+                                </span>
+
+                            </td>
+
+                            <!-- SUPPLIER -->
+                            <td>
+
+                                <span class="supplier-text">
+
+                                    @(item.Supplier?.Name ?? "N/A")
+
+                                </span>
+
+                            </td>
+
+                            <!-- ACTIONS -->
+                            <td class="text-end pe-4">
+
+                                <div class="d-flex justify-content-end gap-2">
+
+                                    <!-- VIEW -->
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.PlantId"
+                                       class="action-btn">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </a>
+
+                                    <!-- EDIT -->
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.PlantId"
+                                       class="action-btn">
+
+                                        <i class="bi bi-pencil"></i>
+
+                                    </a>
+
+                                    <!-- DELETE -->
+                                    @if (userRole == "Admin")
+                                    {
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.PlantId"
+                                           class="action-btn delete"
+                                           onclick="return confirm('Delete this plant?')">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </a>
+                                    }
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- EMPTY -->
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+
+                <i class="bi bi-flower1"></i>
+
+                <div>
+                    No inventory records available
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

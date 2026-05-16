@@ -1,0 +1,463 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@model IEnumerable<PlantNurserySystem.Models.Customer>
+
+@{
+    ViewData["Title"] = "Customer Directory";
+    var userRole = HttpContextAccessor.HttpContext?.Session?.GetString("UserRole") ?? "";
+}
+
+<style>
+
+    :root {
+        --primary: #1f4d36;
+        --primary-light: #2e7d32;
+        --primary-dark: #163728;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.82);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(31,77,54,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(46,125,50,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+    }
+
+    /* =========================================================
+           PAGE
+        ========================================================= */
+
+    .page-wrapper {
+        animation: fadeIn 0.45s ease;
+    }
+
+    .page-header {
+        border-radius: 28px;
+        padding: 28px;
+        background: rgba(255,255,255,0.78);
+        border: 1px solid rgba(255,255,255,0.45);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        margin-bottom: 24px;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--text-main);
+        margin: 0;
+    }
+
+    .page-subtitle {
+        margin-top: 6px;
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    /* =========================================================
+           BUTTON
+        ========================================================= */
+
+    .btn-primary-clean {
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 22px;
+        border-radius: 14px;
+        background: linear-gradient( 135deg, #1f4d36, #2e7d32 );
+        color: white;
+        text-decoration: none;
+        border: none;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(31,77,54,0.16);
+    }
+
+        .btn-primary-clean:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 35px rgba(31,77,54,0.22);
+            color: white;
+        }
+
+    /* =========================================================
+           TABLE CARD
+        ========================================================= */
+
+    .card-clean {
+        border-radius: 28px;
+        overflow: hidden;
+        background: var(--card);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+    }
+
+    /* =========================================================
+           TABLE
+        ========================================================= */
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: linear-gradient( 180deg, rgba(248,250,249,0.9), rgba(240,245,243,0.9) );
+        }
+
+            .table thead th {
+                font-size: 11px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                font-weight: 700;
+                letter-spacing: 1px;
+                padding: 18px;
+                border: none;
+            }
+
+        .table tbody td {
+            font-size: 14px;
+            padding: 20px 18px;
+            border-color: rgba(0,0,0,0.03);
+            vertical-align: middle;
+        }
+
+        .table tbody tr {
+            transition: all 0.25s ease;
+        }
+
+            .table tbody tr:hover {
+                background: rgba(31,77,54,0.03);
+            }
+
+    /* =========================================================
+           CUSTOMER PROFILE
+        ========================================================= */
+
+    .customer-profile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        background: linear-gradient( 135deg, rgba(31,77,54,0.14), rgba(46,125,50,0.08) );
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        border: 1px solid rgba(31,77,54,0.08);
+    }
+
+    .customer-name {
+        font-weight: 700;
+        color: var(--text-main);
+        font-size: 14px;
+    }
+
+    .customer-id {
+        margin-top: 2px;
+        color: var(--text-muted);
+        font-size: 12px;
+    }
+
+    /* =========================================================
+           CONTACT
+        ========================================================= */
+
+    .contact-email {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-main);
+    }
+
+    .contact-number {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 3px;
+    }
+
+    .address-text {
+        color: var(--text-muted);
+        line-height: 1.5;
+    }
+
+    /* =========================================================
+           ACTION BUTTONS
+        ========================================================= */
+
+    .action-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.7);
+        border: 1px solid rgba(0,0,0,0.05);
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(31,77,54,0.08);
+            color: var(--primary);
+        }
+
+        .action-btn.danger:hover {
+            background: rgba(239,68,68,0.08);
+            color: #dc2626;
+            border-color: rgba(239,68,68,0.12);
+        }
+
+    /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+    .empty-state {
+        padding: 5rem 2rem;
+        text-align: center;
+        color: var(--text-muted);
+    }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: rgba(31,77,54,0.2);
+            margin-bottom: 1rem;
+        }
+
+    /* =========================================================
+           ANIMATION
+        ========================================================= */
+
+    @@keyframes fadeIn {
+
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+    @@media(max-width: 768px) {
+
+        .page-title {
+            font-size: 1.6rem;
+        }
+
+        .table thead {
+            display: none;
+        }
+
+        .table tbody tr {
+            display: block;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .table tbody td {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 18px;
+        }
+
+        .customer-profile {
+            gap: 10px;
+        }
+    }
+
+</style>
+
+<div class="container-fluid page-wrapper">
+
+    <!-- HEADER -->
+    <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+
+            <h1 class="page-title">
+                Customer Directory
+            </h1>
+
+            <div class="page-subtitle">
+                Manage registered nursery clients and customer records
+            </div>
+
+        </div>
+
+        <a asp-action="Create"
+           class="btn-primary-clean">
+
+            <i class="bi bi-person-plus me-2"></i>
+
+            New Customer
+
+        </a>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="card-clean">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Customer</th>
+                        <th>Contact Information</th>
+                        <th>Address</th>
+                        <th class="text-end pe-4">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <!-- CUSTOMER -->
+                            <td>
+
+                                <div class="customer-profile">
+
+                                    <div class="avatar">
+
+                                        @item.Name.Substring(0, 1).ToUpper()
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="customer-name">
+
+                                            @item.Name
+
+                                        </div>
+
+                                        <div class="customer-id">
+
+                                            #CUST-@item.CustomerId.ToString("D3")
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <!-- CONTACT -->
+                            <td>
+
+                                <div class="contact-email">
+
+                                    @item.Email
+
+                                </div>
+
+                                <div class="contact-number">
+
+                                    @item.ContactNumber
+
+                                </div>
+
+                            </td>
+
+                            <!-- ADDRESS -->
+                            <td>
+
+                                <div class="address-text">
+
+                                    @item.Address
+
+                                </div>
+
+                            </td>
+
+                            <!-- ACTIONS -->
+                            <td class="text-end pe-4">
+
+                                <div class="d-flex justify-content-end gap-2">
+
+                                    <!-- EDIT -->
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.CustomerId"
+                                       class="action-btn"
+                                       title="Edit">
+
+                                        <i class="bi bi-pencil"></i>
+
+                                    </a>
+
+                                    <!-- DELETE -->
+                                    @if (userRole == "Admin")
+                                    {
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.CustomerId"
+                                           class="action-btn danger"
+                                           onclick="return confirm('Delete @item.Name?')"
+                                           title="Delete">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </a>
+                                    }
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- EMPTY -->
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+
+                <i class="bi bi-people"></i>
+
+                <div>
+                    No customers found in the system
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

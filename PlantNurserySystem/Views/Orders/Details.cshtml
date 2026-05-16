@@ -1,0 +1,505 @@
+﻿@model PlantNurserySystem.Models.Order
+
+@{
+    ViewData["Title"] = "Order Receipt";
+    Layout = null;
+
+    var items = Model.OrderItems ?? new List<PlantNurserySystem.Models.OrderItem>();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #66bb6a;
+            --primary-dark: #1b5e20;
+            --bg: #f4f7f5;
+            --card: rgba(255,255,255,0.95);
+            --border: rgba(255,255,255,0.45);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        body {
+            background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
+            -webkit-print-color-adjust: exact;
+            padding: 40px 20px;
+        }
+
+        .receipt-wrapper {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .receipt-card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 28px;
+            overflow: hidden;
+            backdrop-filter: blur(14px);
+            box-shadow: var(--shadow);
+        }
+
+        .top-accent {
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        /* HEADER */
+        .receipt-header {
+            padding: 48px 52px 36px;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .system-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(46,125,50,0.08);
+            color: var(--primary);
+            border-radius: 50px;
+            padding: 8px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .brand-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .invoice-box {
+            text-align: right;
+        }
+
+        .invoice-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .invoice-number {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+
+        /* INFO PANEL */
+        .info-grid {
+            padding: 40px 52px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+            gap: 40px;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .info-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(46,125,50,0.1);
+            color: var(--primary);
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* TABLE */
+        .table-wrap {
+            padding: 0;
+        }
+
+        .receipt-table {
+            width: 100%;
+            margin: 0;
+        }
+
+            .receipt-table thead th {
+                background: rgba(248,250,249,0.9);
+                border: none;
+                padding: 18px 52px;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--text-muted);
+            }
+
+            .receipt-table tbody td {
+                padding: 22px 52px;
+                border-bottom: 1px solid rgba(0,0,0,0.03);
+                vertical-align: middle;
+                font-size: 14px;
+            }
+
+            .receipt-table tbody tr:hover {
+                background: rgba(46,125,50,0.02);
+            }
+
+        .plant-name {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .plant-id {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* TOTAL */
+        .summary-section {
+            padding: 42px 52px;
+            background: rgba(46,125,50,0.03);
+            text-align: right;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: var(--primary);
+        }
+
+        /* FOOTER */
+        .action-bar {
+            padding: 26px 52px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .btn-back-clean {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+            .btn-back-clean:hover {
+                color: var(--text-main);
+            }
+
+        .btn-print-clean {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg,var(--primary),var(--primary-light));
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+        }
+
+            .btn-print-clean:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 15px 30px rgba(46,125,50,0.2);
+            }
+
+        .receipt-footer {
+            padding: 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 11px;
+            border-top: 1px solid rgba(0,0,0,0.03);
+        }
+
+        @@media(max-width:768px) {
+
+            .receipt-header,
+            .info-grid,
+            .summary-section,
+            .action-bar {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .receipt-table thead {
+                display: none;
+            }
+
+            .receipt-table tbody tr {
+                display: block;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+                padding: 10px 0;
+            }
+
+            .receipt-table tbody td {
+                display: flex;
+                justify-content: space-between;
+                padding: 12px 24px;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .invoice-box {
+                text-align: left;
+                margin-top: 20px;
+            }
+        }
+
+        @@media print {
+
+            body {
+                background: white !important;
+                padding: 0;
+            }
+
+            .receipt-card {
+                box-shadow: none !important;
+                border: none !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="receipt-wrapper">
+
+        <div class="receipt-card">
+
+            <div class="top-accent"></div>
+
+            <!-- HEADER -->
+            <div class="receipt-header d-flex justify-content-between align-items-start flex-wrap gap-4">
+
+                <div>
+
+                    <div class="system-badge">
+                        <i class="bi bi-shield-check"></i>
+                        Official Transaction Record
+                    </div>
+
+                    <h1 class="brand-title">
+                        GREEN LEAF NURSERY
+                    </h1>
+
+                    <div class="brand-sub">
+                        System Generated Receipt Document
+                    </div>
+
+                </div>
+
+                <div class="invoice-box">
+
+                    <div class="invoice-label">
+                        Reference Number
+                    </div>
+
+                    <div class="invoice-number">
+                        #INV-@Model.OrderId.ToString("D6")
+                    </div>
+
+                    <div class="brand-sub">
+                        @Model.OrderDate.ToString("MMMM dd, yyyy")
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- INFO -->
+            <div class="info-grid">
+
+                <div>
+
+                    <div class="info-label">
+                        Customer
+                    </div>
+
+                    <div class="info-value">
+                        @(Model.Customer != null ? Model.Customer.Name : "Walk-in Customer")
+                    </div>
+
+                    <div class="brand-sub mt-1">
+                        Authorized Transaction Account
+                    </div>
+
+                </div>
+
+                <div class="text-md-end">
+
+                    <div class="info-label">
+                        Payment Status
+                    </div>
+
+                    <span class="status-chip">
+                        <i class="bi bi-check-circle-fill"></i>
+                        @(Model.Status ?? "Paid")
+                    </span>
+
+                    <div class="brand-sub mt-2">
+                        Processed @Model.OrderDate.ToString("hh:mm tt")
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-wrap">
+
+                <table class="receipt-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th width="45%">Plant</th>
+                            <th class="text-center">Qty</th>
+                            <th class="text-end">Unit Price</th>
+                            <th class="text-end">Subtotal</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in items)
+                        {
+                            <tr>
+
+                                <td>
+
+                                    <div class="plant-name">
+                                        @(item.Plant != null ? item.Plant.Name : "Plant Item")
+                                    </div>
+
+                                    <div class="plant-id">
+                                        ID: @item.PlantId
+                                    </div>
+
+                                </td>
+
+                                <td class="text-center fw-semibold">
+                                    @item.Quantity
+                                </td>
+
+                                <td class="text-end text-muted">
+                                    ₱@item.UnitPrice.ToString("N2")
+                                </td>
+
+                                <td class="text-end fw-bold">
+                                    ₱@item.SubTotal.ToString("N2")
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- TOTAL -->
+            <div class="summary-section">
+
+                <div class="summary-label">
+                    Total Payable Amount
+                </div>
+
+                <div class="summary-total">
+                    ₱@Model.TotalAmount.ToString("N2")
+                </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="action-bar no-print">
+
+                <a asp-action="Index" class="btn-back-clean">
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back to Dashboard
+                </a>
+
+                <button onclick="window.print()" class="btn-print-clean">
+
+                    <i class="bi bi-printer-fill me-2"></i>
+
+                    Print Receipt
+
+                </button>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="receipt-footer">
+
+                This is a computer-generated document. No signature required.
+                <br />
+
+                © @DateTime.Now.Year Nursery Management System
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

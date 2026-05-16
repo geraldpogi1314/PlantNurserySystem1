@@ -1,0 +1,172 @@
+﻿@{
+    ViewData["Title"] = "Data Privacy & Security";
+}
+
+<style>
+    :root {
+        --nursery-dark: #1b5e20;
+        --nursery-primary: #2e7d32;
+        --nursery-light: #f1f8e9;
+    }
+
+    .privacy-header {
+        letter-spacing: 3px;
+        font-weight: 900;
+        color: var(--nursery-dark);
+        border-left: 8px solid var(--nursery-primary);
+        padding-left: 15px;
+    }
+
+    .privacy-card {
+        border-radius: 20px;
+        border: none;
+        background: #ffffff;
+        transition: transform 0.3s ease;
+    }
+
+    .section-header {
+        background-color: var(--nursery-light);
+        border-radius: 12px;
+        padding: 10px 15px;
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .icon-circle {
+        width: 40px;
+        height: 40px;
+        background: var(--nursery-primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+        font-weight: 800;
+        color: var(--nursery-dark);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    .data-list {
+        list-style: none;
+        padding-left: 0;
+    }
+
+        .data-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+
+            .data-list li:last-child {
+                border-bottom: none;
+            }
+
+        .data-list i {
+            color: var(--nursery-primary);
+            margin-right: 12px;
+        }
+
+    .security-badge {
+        background: var(--nursery-dark);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+    }
+</style>
+
+<div class="container mt-5 pb-5 animate__animated animate__fadeIn">
+    @* --- MAIN TITLE --- *@
+    <div class="mb-5">
+        <h1 class="privacy-header text-uppercase">DATA PRIVACY & TRUST</h1>
+        <p class="text-muted ms-2">Governance and security protocols for the Plant Nursery Management System.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card privacy-card shadow-sm">
+                <div class="card-body p-4 p-lg-5">
+
+                    @* --- SECTION: OUR COMMITMENT --- *@
+                    <div class="section-header">
+                        <div class="icon-circle"><i class="bi bi-shield-check"></i></div>
+                        <h5 class="section-title">Our Commitment</h5>
+                    </div>
+                    <p class="lead-text text-secondary mb-5">
+                        Trust is the soil in which partnerships grow. We treat your operational data with the same
+                        meticulous care we give to our botanical inventory. This system is a closed-loop environment
+                        accessible only by verified administrators.
+                    </p>
+
+                    @* --- SECTION: DATA SCOPE --- *@
+                    <div class="section-header">
+                        <div class="icon-circle"><i class="bi bi-database-lock"></i></div>
+                        <h5 class="section-title">Information Scope</h5>
+                    </div>
+                    <ul class="data-list mb-5">
+                        <li><i class="bi bi-check2-circle"></i> <strong>Supplier Logistics:</strong> Essential contact and procurement data.</li>
+                        <li><i class="bi bi-check2-circle"></i> <strong>Client Portfolios:</strong> Sales history and fulfillment records.</li>
+                        <li><i class="bi bi-check2-circle"></i> <strong>Operational Logs:</strong> Traceability for all administrative actions.</li>
+                    </ul>
+
+                    @* --- SECTION: PROTECTION --- *@
+                    <div class="section-header">
+                        <div class="icon-circle"><i class="bi bi-eye-slash"></i></div>
+                        <h5 class="section-title">Strict Prohibitions</h5>
+                    </div>
+                    <div class="p-3 border-start border-4 border-danger bg-light rounded-3">
+                        <p class="mb-0 small fw-bold text-danger text-uppercase" style="letter-spacing: 1px;">
+                            Zero Third-Party Sharing Policy
+                        </p>
+                        <p class="mb-0 text-muted small">
+                            We never sell or rent data. Access is limited to the 6 verified system controllers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* --- SIDEBAR --- *@
+        <div class="col-lg-4">
+            <div class="security-badge shadow-sm mb-4">
+                <i class="bi bi-lock-fill display-4 mb-3 d-block opacity-50"></i>
+                <h6 class="fw-800 text-uppercase">Verified Secure</h6>
+                <div class="small opacity-75">SSL Encrypted Communication</div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <h6 class="fw-800 text-success text-uppercase small mb-3">System Identity</h6>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Version</span>
+                        <span class="fw-bold small">1.0.4-Green</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Node Status</span>
+                        <span class="badge bg-success-subtle text-success px-2 py-1">Active</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted small">Last Audit</span>
+                        <span class="fw-bold small">April 2026</span>
+                    </div>
+
+                    <hr />
+
+                    <p class="x-small text-muted mt-3 mb-0" style="font-size: 0.7rem;">
+                        <i class="bi bi-info-circle me-1"></i> Unauthorized access attempts are logged and reported to the system administrator.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,582 @@
+﻿@model IEnumerable<PlantNurserySystem.Models.Order>
+
+@{
+    ViewData["Title"] = "Executive Dashboard";
+}
+
+<style>
+
+    :root {
+        --primary: #2e7d32;
+        --primary-light: #66bb6a;
+        --primary-dark: #256428;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.85);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        --glass: backdrop-filter: blur(14px);
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+    }
+
+    .dashboard-wrapper {
+        animation: fadeIn 0.5s ease;
+    }
+
+    /* =========================================================
+           HEADER
+        ========================================================= */
+
+    .dashboard-header {
+        margin-bottom: 2rem;
+    }
+
+    .dashboard-title {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--text-main);
+        letter-spacing: -1px;
+    }
+
+    .dashboard-subtitle {
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    .system-badge {
+        background: rgba(255,255,255,0.75);
+        border: 1px solid rgba(255,255,255,0.45);
+        padding: 10px 16px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--primary);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+    }
+
+    /* =========================================================
+           STAT CARDS
+        ========================================================= */
+
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 26px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+        transition: all 0.35s ease;
+    }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient( 90deg, #2e7d32, #66bb6a );
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+    .icon-box {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient( 135deg, rgba(46,125,50,0.12), rgba(102,187,106,0.08) );
+        color: var(--primary);
+        font-size: 22px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    .stat-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--text-main);
+        letter-spacing: -1px;
+    }
+
+    /* =========================================================
+           TABLE CARD
+        ========================================================= */
+
+    .activity-card {
+        border-radius: 26px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.82);
+        border: 1px solid rgba(255,255,255,0.5);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+    }
+
+    .card-header {
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        background: rgba(255,255,255,0.45);
+        padding: 22px 26px;
+    }
+
+    .section-title {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text-main);
+    }
+
+    .link-btn {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--primary);
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+        .link-btn:hover {
+            color: var(--primary-dark);
+            transform: translateX(2px);
+        }
+
+    /* =========================================================
+           TABLE
+        ========================================================= */
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: linear-gradient( 180deg, rgba(248,250,249,0.9), rgba(240,245,243,0.9) );
+        }
+
+        .table th {
+            border: none !important;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 700;
+            padding-top: 18px;
+            padding-bottom: 18px;
+        }
+
+        .table td {
+            border-color: rgba(0,0,0,0.03);
+            padding-top: 18px;
+            padding-bottom: 18px;
+            vertical-align: middle;
+        }
+
+        .table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+            .table tbody tr:hover {
+                background: rgba(46,125,50,0.03);
+            }
+
+    .reference-id {
+        background: rgba(46,125,50,0.08);
+        color: var(--primary);
+        padding: 7px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .customer-name {
+        font-weight: 600;
+        color: var(--text-main);
+    }
+
+    .date-text {
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    /* =========================================================
+           STATUS BADGE
+        ========================================================= */
+
+    .badge-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient( 135deg, rgba(46,125,50,0.10), rgba(102,187,106,0.08) );
+        color: var(--primary);
+        font-size: 11px;
+        padding: 8px 14px;
+        border-radius: 50px;
+        font-weight: 700;
+        border: 1px solid rgba(46,125,50,0.08);
+    }
+
+        .badge-status::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: #2e7d32;
+            border-radius: 50%;
+        }
+
+    .amount-text {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--primary);
+    }
+
+    /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+    .empty-state {
+        padding: 4rem 2rem;
+        text-align: center;
+        color: var(--text-muted);
+    }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: rgba(46,125,50,0.25);
+            margin-bottom: 1rem;
+        }
+
+    /* =========================================================
+           ANIMATION
+        ========================================================= */
+
+    @@keyframes fadeIn {
+
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+    @@media(max-width: 768px) {
+
+        .dashboard-title {
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+        }
+
+        .card-header {
+            padding: 18px;
+        }
+
+        .stat-card {
+            padding: 20px;
+        }
+    }
+
+</style>
+
+<div class="container-fluid dashboard-wrapper">
+
+    <!-- HEADER -->
+    <div class="dashboard-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+
+            <h2 class="dashboard-title mb-1">
+                Executive Overview
+            </h2>
+
+            <p class="dashboard-subtitle mb-0">
+                Real-time nursery performance metrics and operational insights
+            </p>
+
+        </div>
+
+        <div class="system-badge">
+            ● System Operational
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-4 mb-4">
+
+        <!-- REVENUE -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="d-flex align-items-center justify-content-between">
+
+                    <div>
+
+                        <div class="stat-title">
+                            Total Revenue
+                        </div>
+
+                        <div class="stat-value">
+                            ₱@ViewBag.TotalRevenue.ToString("N2")
+                        </div>
+
+                    </div>
+
+                    <div class="icon-box">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ORDERS -->
+        <div class="col-lg-4 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="d-flex align-items-center justify-content-between">
+
+                    <div>
+
+                        <div class="stat-title">
+                            Sales Completed
+                        </div>
+
+                        <div class="stat-value">
+                            @ViewBag.OrderCount
+                        </div>
+
+                    </div>
+
+                    <div class="icon-box">
+                        <i class="bi bi-bar-chart-line"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CUSTOMERS -->
+        <div class="col-lg-4 col-md-12">
+
+            <div class="stat-card">
+
+                <div class="d-flex align-items-center justify-content-between">
+
+                    <div>
+
+                        <div class="stat-title">
+                            Total Clients
+                        </div>
+
+                        <div class="stat-value">
+                            @ViewBag.CustomerCount
+                        </div>
+
+                    </div>
+
+                    <div class="icon-box">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ACTIVITY TABLE -->
+    <div class="activity-card">
+
+        <!-- CARD HEADER -->
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+            <div class="section-title">
+
+                Recent Activity
+
+                @if (!string.IsNullOrEmpty(ViewData["CurrentFilter"]?.ToString()))
+                {
+                    <a asp-action="Index"
+                       class="ms-2 text-danger"
+                       style="font-size:11px; text-decoration:none;">
+
+                        Clear Search
+
+                    </a>
+                }
+
+            </div>
+
+            <a asp-controller="Orders"
+               asp-action="Index"
+               class="link-btn">
+
+                View All →
+
+            </a>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th class="ps-4">
+                            Reference
+                        </th>
+
+                        <th>
+                            Client
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th class="text-end pe-4">
+                            Amount
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (!Model.Any())
+                    {
+                        <tr>
+
+                            <td colspan="5">
+
+                                <div class="empty-state">
+
+                                    <i class="bi bi-folder2-open"></i>
+
+                                    <div>
+                                        No matching records found.
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <!-- REFERENCE -->
+                            <td class="ps-4">
+
+                                <span class="reference-id">
+
+                                    #@item.OrderId.ToString("D4")
+
+                                </span>
+
+                            </td>
+
+                            <!-- CUSTOMER -->
+                            <td>
+
+                                <span class="customer-name">
+
+                                    @item.Customer?.Name
+
+                                </span>
+
+                            </td>
+
+                            <!-- DATE -->
+                            <td>
+
+                                <span class="date-text">
+
+                                    @item.OrderDate.ToString("MMM dd, yyyy")
+
+                                </span>
+
+                            </td>
+
+                            <!-- STATUS -->
+                            <td>
+
+                                <span class="badge-status">
+
+                                    @item.Status
+
+                                </span>
+
+                            </td>
+
+                            <!-- AMOUNT -->
+                            <td class="text-end pe-4">
+
+                                <span class="amount-text">
+
+                                    ₱@item.TotalAmount.ToString("N2")
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,150 @@
+﻿@model PlantNurserySystem.Models.User
+
+@{
+    ViewData["Title"] = "Terminate User Access";
+}
+
+<style>
+    .delete-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    /* Branding details to match the login/dashboard card style */
+    .card-brand-accent {
+        position: relative;
+        overflow: hidden;
+    }
+
+        .card-brand-accent::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #2e7d32, #66bb6a);
+        }
+
+    .warning-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        background: #fff5f5;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        border: 2px solid #fee2e2;
+    }
+
+    .table-details th {
+        background-color: #f8faf9;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        color: #888;
+        border-right: 1px solid #eef2f1;
+    }
+
+    .btn-nursery-secondary {
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.2s;
+        border: 1px solid #dde3e1;
+        background: #fff;
+        color: #555;
+    }
+
+    .btn-nursery-danger {
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        background: #dc3545;
+        border: none;
+        color: white;
+        transition: all 0.2s;
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+    }
+
+        .btn-nursery-danger:hover {
+            background: #bb2d3b;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(220, 53, 69, 0.3);
+        }
+
+    .role-badge {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 6px 12px;
+        border-radius: 6px;
+    }
+</style>
+
+<div class="container-fluid py-4 delete-container">
+    <!-- Header Warning Card -->
+    <div class="card card-brand-accent shadow-sm mb-4 border-0">
+        <div class="card-body p-5 text-center">
+            <div class="warning-icon-wrapper mb-3">
+                <i class="bi bi-exclamation-octagon-fill text-danger" style="font-size: 2.5rem;"></i>
+            </div>
+            <h3 class="fw-bold text-dark mt-2">Security Clearance Termination</h3>
+            <p class="text-muted mx-auto" style="max-width: 500px;">
+                You are performing a permanent administrative action. Removing <strong>@Model.Username</strong> will immediately revoke all access rights to the <strong>NURSERYCORE</strong> terminal.
+            </p>
+        </div>
+    </div>
+
+    <!-- Details Card -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-bottom p-3">
+            <h6 class="mb-0 fw-bold text-uppercase" style="letter-spacing: 1px; font-size: 12px; color: #2e7d32;">
+                <i class="bi bi-person-badge me-2"></i>User Profile Verification
+            </h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-details mb-0">
+                    <tbody>
+                        <tr>
+                            <th class="ps-4 py-3" style="width: 35%;">Admin Identifier</th>
+                            <td class="py-3 ps-4 fw-bold text-dark">@Model.Username</td>
+                        </tr>
+                        <tr>
+                            <th class="ps-4 py-3">Security Role</th>
+                            <td class="py-3 ps-4">
+                                @if (Model.Role == "Admin")
+                                {
+                                    <span class="role-badge bg-success text-white">
+                                        <i class="bi bi-shield-lock-fill me-1"></i> @Model.Role
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="role-badge bg-light text-muted border">
+                                        @Model.Role
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-white border-top-0 p-4 d-flex justify-content-between">
+            <a asp-action="Index" class="btn btn-nursery-secondary px-4 py-2">
+                <i class="bi bi-arrow-left me-2"></i>Return to Registry
+            </a>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="UserId" />
+                <button type="submit" class="btn btn-nursery-danger px-4 py-2">
+                    <i class="bi bi-shield-slash-fill me-2"></i>Revoke Access Permanently
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

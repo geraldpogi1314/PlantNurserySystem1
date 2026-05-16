@@ -1,0 +1,372 @@
+﻿@model PlantNurserySystem.Models.Supplier
+
+@{
+    ViewData["Title"] = "Create Supplier";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+<style>
+    :root {
+        --primary: #2e7d32;
+        --primary-light: #66bb6a;
+        --primary-dark: #256428;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.82);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        --danger: #dc3545;
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .page-wrapper {
+        animation: fadeIn 0.45s ease;
+        padding-top: 20px;
+        padding-bottom: 30px;
+    }
+
+    .page-header {
+        margin-bottom: 28px;
+    }
+
+        .page-header h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+    .card-clean {
+        border-radius: 28px;
+        overflow: hidden;
+        background: var(--card);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+    }
+
+    .card-header-clean {
+        padding: 28px 32px;
+        border-bottom: 1px solid rgba(0,0,0,0.04);
+        background: linear-gradient( 180deg, rgba(248,250,249,0.9), rgba(240,245,243,0.9) );
+    }
+
+    .header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(46,125,50,0.08);
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 14px;
+    }
+
+    .card-header-clean h4 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 6px;
+    }
+
+    .card-header-clean p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    .form-wrapper {
+        padding: 32px;
+    }
+
+    .section-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+    }
+
+    .form-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+    }
+
+    .input-clean {
+        width: 100%;
+        border-radius: 16px;
+        border: 1px solid rgba(0,0,0,0.06);
+        background: rgba(255,255,255,0.7);
+        padding: 14px 16px;
+        font-size: 14px;
+        transition: all 0.25s ease;
+        color: var(--text-main);
+    }
+
+        .input-clean:focus {
+            outline: none;
+            border-color: rgba(46,125,50,0.4);
+            box-shadow: 0 0 0 4px rgba(46,125,50,0.08);
+            background: white;
+        }
+
+    textarea.input-clean {
+        resize: none;
+    }
+
+    .validation-summary-errors,
+    .validation-summary-valid {
+        background: rgba(220,53,69,0.08);
+        border: 1px solid rgba(220,53,69,0.15);
+        color: var(--danger);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-bottom: 24px;
+        font-size: 13px;
+    }
+
+    .validation-summary-valid {
+        display: none;
+    }
+
+    .validation-summary-errors ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    .field-validation-error {
+        color: var(--danger);
+        font-size: 12px;
+        margin-top: 7px;
+        display: block;
+        font-weight: 500;
+    }
+
+    .field-validation-valid {
+        display: none;
+    }
+
+    .input-validation-error {
+        border-color: rgba(220,53,69,0.45) !important;
+        background: rgba(255,245,245,0.9);
+    }
+
+    .btn-primary-clean {
+        height: 48px;
+        border: none;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: linear-gradient(135deg, #2e7d32, #66bb6a);
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+        .btn-primary-clean:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46,125,50,0.22);
+            color: white;
+        }
+
+    .btn-secondary-clean {
+        height: 48px;
+        border-radius: 14px;
+        padding: 0 22px;
+        border: 1px solid rgba(0,0,0,0.06);
+        background: rgba(255,255,255,0.8);
+        color: var(--text-main);
+        font-size: 13px;
+        font-weight: 700;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+        .btn-secondary-clean:hover {
+            background: rgba(46,125,50,0.05);
+            color: var(--primary);
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container-fluid page-wrapper">
+
+    <div class="page-header">
+        <h3>Create Supplier</h3>
+
+        <p>
+            Register a new nursery supply partner into the procurement system
+        </p>
+    </div>
+
+    <div class="card-clean">
+
+        <div class="card-header-clean">
+
+            <div class="header-badge">
+                <i class="bi bi-buildings"></i>
+                SUPPLIER REGISTRATION
+            </div>
+
+            <h4>Supplier Information</h4>
+
+            <p>
+                Enter official supplier details and contact information
+            </p>
+
+        </div>
+
+        <div class="form-wrapper">
+
+            <form asp-action="Create" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary-errors">
+                </div>
+
+                <div class="section-title">
+                    Supplier Details
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-12">
+
+                        <label asp-for="Name" class="form-label"></label>
+
+                        <input asp-for="Name"
+                               class="input-clean"
+                               placeholder="Enter supplier or company name" />
+
+                        <span asp-validation-for="Name"
+                              class="field-validation-error"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="Email" class="form-label"></label>
+
+                        <input asp-for="Email"
+                               class="input-clean"
+                               placeholder="example@email.com" />
+
+                        <span asp-validation-for="Email"
+                              class="field-validation-error"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="Contact" class="form-label"></label>
+
+                        <input asp-for="Contact"
+                               class="input-clean"
+                               placeholder="09XXXXXXXXX"
+                               maxlength="11" />
+
+                        <span asp-validation-for="Contact"
+                              class="field-validation-error"></span>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="Address" class="form-label"></label>
+
+                        <textarea asp-for="Address"
+                                  class="input-clean"
+                                  rows="4"
+                                  placeholder="Enter complete business address"></textarea>
+
+                        <span asp-validation-for="Address"
+                              class="field-validation-error"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-end gap-3 mt-5">
+
+                    <a asp-action="Index"
+                       class="btn-secondary-clean">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn-primary-clean">
+
+                        <i class="bi bi-check-circle-fill me-2"></i>
+
+                        Create Supplier
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.querySelector('[name="Contact"]').addEventListener('input', function () {
+
+            this.value = this.value.replace(/[^0-9]/g, '');
+
+        });
+    </script>
+}

@@ -1,0 +1,492 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@model IEnumerable<PlantNurserySystem.Models.Supplier>
+
+@{
+    ViewData["Title"] = "Supplier Directory";
+    var userRole = HttpContextAccessor.HttpContext?.Session?.GetString("UserRole") ?? "";
+}
+
+<style>
+
+    :root {
+        --primary: #2e7d32;
+        --primary-light: #66bb6a;
+        --primary-dark: #256428;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.82);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+    }
+
+    /* =========================================================
+           PAGE
+        ========================================================= */
+
+    .page-wrapper {
+        animation: fadeIn 0.45s ease;
+        padding-top: 20px;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .page-header-left h3 {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--text-main);
+        margin-bottom: 6px;
+    }
+
+    .page-header-left p {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin: 0;
+    }
+
+    .page-header-right {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    /* =========================================================
+           BUTTON
+        ========================================================= */
+
+    .btn-primary-clean {
+        height: 48px;
+        border: none;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: linear-gradient(135deg, #2e7d32, #66bb6a);
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+        .btn-primary-clean:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46,125,50,0.22);
+            color: white;
+        }
+
+    /* =========================================================
+           STATS
+        ========================================================= */
+
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        background: rgba(255,255,255,0.75);
+        border: 1px solid rgba(255,255,255,0.5);
+        padding: 24px;
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+    }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2e7d32, #66bb6a);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+    .stat-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--text-main);
+    }
+
+    /* =========================================================
+           TABLE CARD
+        ========================================================= */
+
+    .card-clean {
+        border-radius: 28px;
+        overflow: hidden;
+        background: var(--card);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+    }
+
+    /* =========================================================
+           TABLE
+        ========================================================= */
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: linear-gradient( 180deg, rgba(248,250,249,0.9), rgba(240,245,243,0.9) );
+        }
+
+            .table thead th {
+                font-size: 11px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                font-weight: 700;
+                letter-spacing: 1px;
+                padding: 18px;
+                border: none;
+            }
+
+        .table tbody td {
+            font-size: 14px;
+            padding: 20px 18px;
+            border-color: rgba(0,0,0,0.03);
+            vertical-align: middle;
+        }
+
+        .table tbody tr {
+            transition: all 0.25s ease;
+        }
+
+            .table tbody tr:hover {
+                background: rgba(46,125,50,0.03);
+            }
+
+    /* =========================================================
+           SUPPLIER INFO
+        ========================================================= */
+
+    .supplier-name {
+        font-weight: 700;
+        color: var(--text-main);
+        font-size: 14px;
+    }
+
+    .contact-email {
+        font-size: 13px;
+        color: var(--text-main);
+        font-weight: 600;
+    }
+
+    .contact-number {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .address-text {
+        color: var(--text-muted);
+        line-height: 1.5;
+    }
+
+    /* =========================================================
+           ACTION BUTTONS
+        ========================================================= */
+
+    .action-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.7);
+        border: 1px solid rgba(0,0,0,0.05);
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(46,125,50,0.08);
+            color: var(--primary);
+        }
+
+        .action-btn.delete:hover {
+            background: rgba(239,68,68,0.08);
+            color: #dc2626;
+            border-color: rgba(239,68,68,0.12);
+        }
+
+    /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+    .empty-state {
+        padding: 5rem 2rem;
+        text-align: center;
+        color: var(--text-muted);
+    }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: rgba(46,125,50,0.2);
+            margin-bottom: 1rem;
+        }
+
+    /* =========================================================
+           ANIMATION
+        ========================================================= */
+
+    @@keyframes fadeIn {
+
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+    @@media(max-width: 768px) {
+
+        .page-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .page-header-right {
+            width: 100%;
+        }
+
+        .btn-primary-clean {
+            width: 100%;
+        }
+
+        .page-header-left h3 {
+            font-size: 1.6rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+        }
+
+        .table thead {
+            display: none;
+        }
+
+        .table tbody tr {
+            display: block;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .table tbody td {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 18px;
+        }
+    }
+
+</style>
+
+<div class="container-fluid page-wrapper">
+
+    <!-- HEADER -->
+    <div class="page-header">
+
+        <div class="page-header-left">
+
+            <h3 class="mb-1">
+                Supplier Directory
+            </h3>
+
+            <p>
+                Manage nursery supply partners and procurement contacts
+            </p>
+
+        </div>
+
+        <div class="page-header-right">
+
+            <a asp-action="Create"
+               class="btn-primary-clean">
+
+                <i class="bi bi-plus-circle me-2"></i>
+                New Supplier
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="stat-card">
+
+                <div class="stat-title">
+                    Total Suppliers
+                </div>
+
+                <div class="stat-value">
+                    @Model.Count()
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="card-clean">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Vendor</th>
+                        <th>Contact Information</th>
+                        <th>Business Address</th>
+                        <th class="text-end pe-4">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <!-- SUPPLIER -->
+                            <td>
+
+                                <div class="supplier-name">
+                                    @item.Name
+                                </div>
+
+                            </td>
+
+                            <!-- CONTACT -->
+                            <td>
+
+                                <div class="contact-email">
+                                    @item.Email
+                                </div>
+
+                                <div class="contact-number">
+                                    @item.Contact
+                                </div>
+
+                            </td>
+
+                            <!-- ADDRESS -->
+                            <td>
+
+                                <div class="address-text">
+                                    @item.Address
+                                </div>
+
+                            </td>
+
+                            <!-- ACTIONS -->
+                            <td class="text-end pe-4">
+
+                                <div class="d-flex justify-content-end gap-2">
+
+                                    <!-- EDIT -->
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.SupplierId"
+                                       class="action-btn">
+
+                                        <i class="bi bi-pencil"></i>
+
+                                    </a>
+
+                                    <!-- DELETE -->
+                                    @if (userRole == "Admin")
+                                    {
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.SupplierId"
+                                           class="action-btn delete"
+                                           onclick="return confirm('Delete this supplier?')">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </a>
+                                    }
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- EMPTY -->
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+
+                <i class="bi bi-truck"></i>
+
+                <div>
+                    No supplier records available
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,414 @@
+﻿@model PlantNurserySystem.Models.Order
+
+@{
+    ViewData["Title"] = "Update Order Record";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+<style>
+
+    :root {
+        --primary: #2e7d32;
+        --primary-light: #66bb6a;
+        --primary-dark: #1b5e20;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.92);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        color: var(--text-main);
+    }
+
+    /* =========================================================
+               WORKSPACE
+            ========================================================= */
+
+    .edit-workspace {
+        max-width: 650px;
+        margin: 60px auto;
+        padding: 0 20px;
+        animation: fadeIn 0.4s ease;
+    }
+
+    /* =========================================================
+               CARD
+            ========================================================= */
+
+    .card-clean {
+        background: var(--card);
+        border: 1px solid rgba(255,255,255,0.5);
+        border-radius: 28px;
+        overflow: hidden;
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+    }
+
+    /* =========================================================
+               HEADER
+            ========================================================= */
+
+    .card-header-clean {
+        padding: 38px;
+        border-bottom: 1px solid rgba(0,0,0,0.04);
+        text-align: center;
+        position: relative;
+    }
+
+        .card-header-clean::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+    .audit-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(46,125,50,0.08);
+        color: var(--primary);
+        border-radius: 50px;
+        padding: 8px 14px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+    }
+
+    .page-heading {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin: 0;
+        color: var(--text-main);
+    }
+
+    .page-sub {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-top: 10px;
+    }
+
+    /* =========================================================
+               FORM
+            ========================================================= */
+
+    .form-body {
+        padding: 40px;
+    }
+
+    .form-group-clean {
+        margin-bottom: 26px;
+    }
+
+    .label-clean {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+
+    .input-clean {
+        width: 100%;
+        height: 52px;
+        border-radius: 14px;
+        border: 1px solid #dfe6e4;
+        background: rgba(255,255,255,0.9);
+        padding: 0 16px;
+        font-size: 14px;
+        transition: all 0.25s ease;
+        color: var(--text-main);
+    }
+
+        .input-clean:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(46,125,50,0.08);
+            background: white;
+        }
+
+    .input-readonly {
+        background: rgba(46,125,50,0.03);
+        color: var(--primary);
+        font-weight: 800;
+        border-style: dashed;
+        cursor: not-allowed;
+    }
+
+    .integrity-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    /* =========================================================
+               ACTIONS
+            ========================================================= */
+
+    .action-panel {
+        margin-top: 34px;
+    }
+
+    .btn-save-clean {
+        width: 100%;
+        height: 52px;
+        border: none;
+        border-radius: 16px;
+        background: linear-gradient(135deg,var(--primary),var(--primary-light));
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+    }
+
+        .btn-save-clean:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46,125,50,0.2);
+        }
+
+    .btn-back-clean {
+        display: block;
+        text-align: center;
+        margin-top: 18px;
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+        .btn-back-clean:hover {
+            color: var(--text-main);
+        }
+
+    /* =========================================================
+               FOOTER
+            ========================================================= */
+
+    .compliance-footer {
+        text-align: center;
+        margin-top: 26px;
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    /* =========================================================
+               ANIMATION
+            ========================================================= */
+
+    @@keyframes fadeIn {
+
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* =========================================================
+               RESPONSIVE
+            ========================================================= */
+
+    @@media(max-width:768px) {
+
+        .edit-workspace {
+            margin-top: 30px;
+        }
+
+        .card-header-clean,
+        .form-body {
+            padding: 26px;
+        }
+
+        .page-heading {
+            font-size: 1.6rem;
+        }
+    }
+
+</style>
+
+<div class="edit-workspace">
+
+    <div class="card-clean">
+
+        <!-- HEADER -->
+        <div class="card-header-clean">
+
+            <div class="audit-badge">
+
+                <i class="bi bi-shield-check"></i>
+
+                System Transaction #@Model.OrderId.ToString("D5")
+
+            </div>
+
+            <h2 class="page-heading">
+                Modify Order Metadata
+            </h2>
+
+            <div class="page-sub">
+                Update administrative details for this transaction
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+        <div class="form-body">
+
+            <form asp-action="Edit" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger small mb-4">
+                </div>
+
+                <input type="hidden" asp-for="OrderId" />
+                <input type="hidden" asp-for="OrderDate" />
+
+                <!-- CUSTOMER -->
+                <div class="form-group-clean">
+
+                    <label class="label-clean">
+                        Client / Account Entity
+                    </label>
+
+                    <select asp-for="CustomerId"
+                            class="input-clean"
+                            asp-items="ViewBag.CustomerId">
+
+                        <option value="">
+                            Walk-in Customer Account
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="CustomerId"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- STATUS -->
+                <div class="form-group-clean">
+
+                    <label class="label-clean">
+                        Transaction Lifecycle Status
+                    </label>
+
+                    <select asp-for="Status"
+                            class="input-clean">
+
+                        <option value="Pending">
+                            Pending Validation
+                        </option>
+
+                        <option value="Completed">
+                            Completed / Finalized
+                        </option>
+
+                        <option value="Cancelled">
+                            Void / Cancelled
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="Status"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- TOTAL -->
+                <div class="form-group-clean">
+
+                    <label class="label-clean">
+                        Calculated Gross Amount
+                    </label>
+
+                    <input asp-for="TotalAmount"
+                           class="input-clean input-readonly"
+                           readonly />
+
+                    <div class="integrity-note">
+
+                        <i class="bi bi-lock-fill"></i>
+
+                        Locked to maintain ledger integrity
+
+                    </div>
+
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="action-panel">
+
+                    <button type="submit"
+                            class="btn-save-clean">
+
+                        <i class="bi bi-cloud-check-fill"></i>
+
+                        Commit Changes
+
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn-back-clean">
+
+                        Discard Changes and Return
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="compliance-footer">
+
+        <i class="bi bi-shield-shaded me-1"></i>
+
+        Changes made to finalized orders are logged in the audit system
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

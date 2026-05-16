@@ -1,0 +1,216 @@
+﻿@model PlantNurserySystem.Models.Customer
+
+@{
+    ViewData["Title"] = "Confirm Deletion";
+}
+
+<style>
+    :root {
+        --danger: #b3261e;
+        --danger-dark: #8e1b14;
+        --bg: #f4f6f5;
+        --card: #ffffff;
+        --border: #e7ecea;
+        --muted: #6f7d78;
+        --soft-danger: #fff5f5;
+    }
+
+    body {
+        background: var(--bg);
+    }
+
+    .page-wrapper {
+        animation: fadeIn .4s ease;
+    }
+
+    /* CARD */
+    .card-clean {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        overflow: hidden;
+    }
+
+    /* HEADER */
+    .danger-header {
+        background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+        color: white;
+        padding: 35px;
+        text-align: center;
+    }
+
+        .danger-header h3 {
+            margin: 0;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .danger-header small {
+            opacity: .85;
+            font-weight: 500;
+        }
+
+    /* WARNING ICON */
+    .warning-icon {
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    /* INFO BOX */
+    .info-box {
+        background: var(--soft-danger);
+        border: 1px solid rgba(179,38,30,0.2);
+        border-radius: 12px;
+        padding: 18px;
+    }
+
+    .label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    /* BUTTONS */
+    .btn-danger-clean {
+        background: var(--danger);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+        .btn-danger-clean:hover {
+            background: var(--danger-dark);
+        }
+
+    .btn-cancel {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .btn-cancel:hover {
+            background: #f3f7f5;
+            color: #000;
+        }
+
+    /* ID BADGE */
+    .id-badge {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 4px 10px;
+        border-radius: 50px;
+        background: rgba(255,255,255,0.15);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container py-5 page-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card-clean">
+
+                <!-- HEADER -->
+                <div class="danger-header">
+                    <div class="warning-icon">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </div>
+                    <h3>Delete Customer</h3>
+                    <small>Permanent system removal action</small>
+
+                    <div class="id-badge">
+                        ID #CUST-@Model.CustomerId.ToString("D4")
+                    </div>
+                </div>
+
+                <!-- BODY -->
+                <div class="p-4 p-md-5">
+
+                    <h5 class="text-center fw-bold mb-3">
+                        Confirm deletion of this customer record?
+                    </h5>
+
+                    <p class="text-center text-muted small mb-4">
+                        This action will permanently remove all stored information related to this client.
+                    </p>
+
+                    <!-- INFO BOX -->
+                    <div class="info-box text-center mb-4">
+
+                        <h4 class="fw-bold mb-1">@Model.Name</h4>
+
+                        <div class="text-muted small mb-3">
+                            Registered Client
+                        </div>
+
+                        <div class="text-start small">
+                            <div class="mb-2">
+                                <span class="label">Email</span>
+                                @(Model.Email ?? "N/A")
+                            </div>
+
+                            <div class="mb-2">
+                                <span class="label">Contact</span>
+                                @(Model.ContactNumber ?? "N/A")
+                            </div>
+
+                            <div>
+                                <span class="label">Address</span>
+                                @Model.Address
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- FORM -->
+                    <form asp-action="Delete">
+
+                        <input type="hidden" asp-for="CustomerId" />
+
+                        <div class="d-grid gap-2">
+
+                            <button type="submit" class="btn-danger-clean">
+                                <i class="bi bi-trash3 me-2"></i> Confirm Permanent Delete
+                            </button>
+
+                            <a asp-action="Index" class="btn-cancel">
+                                Cancel & Return
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

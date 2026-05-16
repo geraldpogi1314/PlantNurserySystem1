@@ -1,0 +1,287 @@
+﻿@model PlantNurserySystem.Models.Plant
+
+@{
+    ViewData["Title"] = "Edit Plant";
+}
+
+<style>
+    :root {
+        --primary: #2e7d32;
+        --primary-light: #66bb6a;
+        --primary-dark: #256428;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.82);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+    }
+
+    .edit-wrapper {
+        animation: fadeIn 0.45s ease;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--text-main);
+    }
+
+    .page-sub {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+
+    .card-clean {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+    }
+
+    .form-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .5px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        height: 50px;
+        border-radius: 14px;
+        border: 1px solid #dfe6e4;
+        background: rgba(255,255,255,0.9);
+        font-size: 14px;
+        padding: 0 16px;
+        transition: all 0.25s ease;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(46,125,50,0.08);
+            background: white;
+        }
+
+    .btn-primary-clean {
+        height: 48px;
+        border: none;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: linear-gradient(135deg, #2e7d32, #66bb6a);
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+        .btn-primary-clean:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46,125,50,0.2);
+            color: white;
+        }
+
+    .btn-secondary-clean {
+        height: 48px;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: rgba(255,255,255,0.8);
+        border: 1px solid rgba(0,0,0,0.06);
+        color: var(--text-main);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+        .btn-secondary-clean:hover {
+            background: rgba(46,125,50,0.05);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+    .form-section {
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+    }
+
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@media(max-width:768px) {
+
+        .page-title {
+            font-size: 1.6rem;
+        }
+    }
+
+</style>
+
+<div class="container-fluid edit-wrapper">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+
+            <div class="page-title">Edit Plant</div>
+
+            <div class="page-sub">
+                Update plant information
+            </div>
+
+        </div>
+
+        <a asp-action="Index" class="btn btn-secondary-clean">
+            ← Back
+        </a>
+
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="card-clean p-4">
+
+        <form asp-action="Edit">
+
+            <input type="hidden" asp-for="PlantId" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <!-- BASIC INFO -->
+            <div class="form-section">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">Plant Name</label>
+
+                        <input asp-for="Name" class="form-control" />
+
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">Species</label>
+
+                        <select asp-for="Species" class="form-select">
+
+                            <option value="Tropical">Tropical</option>
+                            <option value="Fern">Fern</option>
+                            <option value="Succulent">Succulent</option>
+                            <option value="Indoor">Indoor</option>
+                            <option value="Flowering">Flowering</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SUPPLIER -->
+            <div class="form-section">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">Supplier</label>
+
+                        <select asp-for="SupplierId"
+                                class="form-select"
+                                asp-items="ViewBag.SupplierId">
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRICING -->
+            <div class="form-section">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">Price (₱)</label>
+
+                        <input asp-for="Price"
+                               type="number"
+                               step="0.01"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">Stock Quantity</label>
+
+                        <input asp-for="StockQuantity"
+                               type="number"
+                               class="form-control" />
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+                <a asp-action="Index" class="btn btn-secondary-clean">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary-clean">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

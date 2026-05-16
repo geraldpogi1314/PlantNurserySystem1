@@ -1,0 +1,420 @@
+﻿@model IEnumerable<PlantNurserySystem.Models.User>
+
+@{
+    ViewData["Title"] = "User Registry";
+    var superAdmin = "admin";
+}
+
+<style>
+
+    :root {
+        --primary: #2e7d32;
+        --primary-light: #66bb6a;
+        --primary-dark: #256428;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.82);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* =========================================================
+           PAGE
+        ========================================================= */
+
+    .page-wrapper {
+        animation: fadeIn 0.45s ease;
+    }
+
+    .page-header h3 {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--text-main);
+    }
+
+    .page-header p {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+
+    /* =========================================================
+           BUTTON
+        ========================================================= */
+
+    .btn-primary-clean {
+        height: 48px;
+        border: none;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: linear-gradient( 135deg, #2e7d32, #66bb6a );
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+    }
+
+        .btn-primary-clean:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46,125,50,0.22);
+            color: white;
+        }
+
+    /* =========================================================
+           TABLE CARD
+        ========================================================= */
+
+    .card-clean {
+        border-radius: 28px;
+        overflow: hidden;
+        background: var(--card);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+    }
+
+    /* =========================================================
+           TABLE
+        ========================================================= */
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: linear-gradient( 180deg, rgba(248,250,249,0.9), rgba(240,245,243,0.9) );
+        }
+
+            .table thead th {
+                font-size: 11px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                font-weight: 700;
+                letter-spacing: 1px;
+                padding: 18px;
+                border: none;
+            }
+
+        .table tbody td {
+            font-size: 14px;
+            padding: 20px 18px;
+            border-color: rgba(0,0,0,0.03);
+            vertical-align: middle;
+        }
+
+        .table tbody tr {
+            transition: all 0.25s ease;
+        }
+
+            .table tbody tr:hover {
+                background: rgba(46,125,50,0.03);
+            }
+
+    /* =========================================================
+           USER INFO
+        ========================================================= */
+
+    .user-id {
+        font-weight: 700;
+        color: var(--text-muted);
+    }
+
+    .user-name {
+        font-weight: 700;
+        color: var(--text-main);
+        font-size: 14px;
+    }
+
+    /* =========================================================
+           ROLE BADGE
+        ========================================================= */
+
+    .role-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+
+    .role-admin {
+        background: rgba(46,125,50,0.1);
+        color: var(--primary);
+        border: 1px solid rgba(46,125,50,0.12);
+    }
+
+    .role-user {
+        background: rgba(148,163,184,0.08);
+        color: #475569;
+        border: 1px solid rgba(148,163,184,0.12);
+    }
+
+    /* =========================================================
+           ACTION BUTTONS
+        ========================================================= */
+
+    .action-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.7);
+        border: 1px solid rgba(0,0,0,0.05);
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(46,125,50,0.08);
+            color: var(--primary);
+        }
+
+        .action-btn.delete:hover {
+            background: rgba(239,68,68,0.08);
+            color: #dc2626;
+            border-color: rgba(239,68,68,0.12);
+        }
+
+        .action-btn.disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            background: rgba(0,0,0,0.02);
+        }
+
+    /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+    .empty-state {
+        padding: 5rem 2rem;
+        text-align: center;
+        color: var(--text-muted);
+    }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: rgba(46,125,50,0.2);
+            margin-bottom: 1rem;
+        }
+
+    /* =========================================================
+           ANIMATION
+        ========================================================= */
+
+    @@keyframes fadeIn {
+
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+    @@media(max-width: 768px) {
+
+        .page-header h3 {
+            font-size: 1.6rem;
+        }
+
+        .table thead {
+            display: none;
+        }
+
+        .table tbody tr {
+            display: block;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .table tbody td {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 18px;
+        }
+    }
+
+</style>
+
+<div class="container-fluid py-4 page-wrapper">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 page-header">
+
+        <div>
+
+            <h3 class="mb-1">
+                User Management
+            </h3>
+
+            <p class="mb-0">
+                Configure system access and administrative permissions
+            </p>
+
+        </div>
+
+        <a asp-action="Create"
+           class="btn btn-primary-clean">
+
+            <i class="bi bi-person-plus-fill me-2"></i>
+
+            New User
+
+        </a>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="card-clean">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th class="ps-4">ID</th>
+                        <th>Terminal Account</th>
+                        <th>Security Role</th>
+                        <th class="text-end pe-4">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        var isProtected = item.Username.ToLower() == superAdmin;
+
+                        <tr>
+
+                            <!-- ID -->
+                            <td class="ps-4">
+
+                                <div class="user-id">
+
+                                    #@item.UserId
+
+                                </div>
+
+                            </td>
+
+                            <!-- USERNAME -->
+                            <td>
+
+                                <div class="user-name">
+
+                                    @item.Username
+
+                                </div>
+
+                            </td>
+
+                            <!-- ROLE -->
+                            <td>
+
+                                @if (item.Role == "Admin")
+                                {
+                                    <span class="role-badge role-admin">
+
+                                        <i class="bi bi-shield-check me-2"></i>
+
+                                        @item.Role
+
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="role-badge role-user">
+
+                                        <i class="bi bi-person me-2"></i>
+
+                                        @item.Role
+
+                                    </span>
+                                }
+
+                            </td>
+
+                            <!-- ACTIONS -->
+                            <td class="text-end pe-4">
+
+                                <div class="d-flex justify-content-end gap-2">
+
+                                    @if (isProtected)
+                                    {
+                                        <div class="action-btn disabled"
+                                             title="System Protected Account">
+
+                                            <i class="bi bi-lock-fill"></i>
+
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.UserId"
+                                           class="action-btn delete"
+                                           title="Delete User">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </a>
+                                    }
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- EMPTY -->
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+
+                <i class="bi bi-people"></i>
+
+                <div>
+                    No system users found
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

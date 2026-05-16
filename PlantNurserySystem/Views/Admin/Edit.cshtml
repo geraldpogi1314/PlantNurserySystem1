@@ -1,0 +1,97 @@
+﻿@model PlantNurserySystem.Models.Employee
+
+@{
+    ViewData["Title"] = "Update Employee";
+}
+
+@* Re-using the same styles as Create for consistency *@
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 2rem auto;
+    }
+
+    .card-form {
+        background: #fff;
+        border: 1px solid #e6ecea;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        padding: 2.5rem;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #4a5568;
+        text-transform: uppercase;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .btn-update {
+        background: #212529;
+        color: white;
+        font-weight: 600;
+        padding: 12px;
+        border-radius: 10px;
+        width: 100%;
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="form-container">
+    <div class="mb-4">
+        <a asp-action="Index" class="text-decoration-none text-muted small fw-bold">
+            <i class="bi bi-arrow-left me-1"></i> CANCEL CHANGES
+        </a>
+    </div>
+
+    <div class="card-form">
+        <div class="text-center mb-4">
+            <div class="bg-light d-inline-block p-3 rounded-circle mb-3">
+                <i class="bi bi-pencil-square text-dark" style="font-size: 24px;"></i>
+            </div>
+            <h4 class="fw-bold">Modify Identity</h4>
+            <p class="text-muted small">Updating record for: <strong>@Model.Name</strong></p>
+        </div>
+
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="EmployeeId" />
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Full Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email Address</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ContactNumber" class="form-label">Contact Number</label>
+                <input asp-for="ContactNumber" class="form-control" />
+                <span asp-validation-for="ContactNumber" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Role" class="form-label">System Role</label>
+                <select asp-for="Role" class="form-select form-control">
+                    <option value="Staff">Staff</option>
+                    <option value="Admin">Admin</option>
+                </select>
+                <span asp-validation-for="Role" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-update">
+                <i class="bi bi-save me-2"></i> Save Changes
+            </button>
+        </form>
+    </div>
+</div>

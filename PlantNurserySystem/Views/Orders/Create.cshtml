@@ -1,0 +1,658 @@
+﻿@model PlantNurserySystem.Models.Order
+
+@{
+    ViewData["Title"] = "New Sale";
+}
+
+<style>
+
+    :root {
+        --primary: #2e7d32;
+        --primary-light: #66bb6a;
+        --primary-dark: #256428;
+        --bg: #f4f7f5;
+        --card: rgba(255,255,255,0.82);
+        --border: rgba(255,255,255,0.45);
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    body {
+        background: radial-gradient(circle at top left, rgba(46,125,50,0.05), transparent 30%), radial-gradient(circle at bottom right, rgba(102,187,106,0.05), transparent 30%), linear-gradient(135deg,#f4f7f5,#edf3f1);
+        color: var(--text-main);
+    }
+
+    /* =========================================================
+               PAGE
+            ========================================================= */
+
+    .inventory-wrapper {
+        animation: fadeIn 0.45s ease;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--text-main);
+    }
+
+    .section-sub {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+
+    /* =========================================================
+               GLASS CARD
+            ========================================================= */
+
+    .card-clean {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    /* =========================================================
+               BUTTONS
+            ========================================================= */
+
+    .btn-primary-clean {
+        height: 48px;
+        border: none;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: linear-gradient(135deg, #2e7d32, #66bb6a);
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+        .btn-primary-clean:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(46,125,50,0.2);
+            color: white;
+        }
+
+    .btn-secondary-clean {
+        height: 48px;
+        border-radius: 14px;
+        padding: 0 22px;
+        background: rgba(255,255,255,0.7);
+        border: 1px solid rgba(0,0,0,0.05);
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+        .btn-secondary-clean:hover {
+            background: rgba(46,125,50,0.08);
+            color: var(--primary);
+        }
+
+    /* =========================================================
+               FORM
+            ========================================================= */
+
+    .form-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-control,
+    .form-select {
+        height: 50px;
+        border-radius: 14px;
+        border: 1px solid #dfe6e4;
+        background: rgba(255,255,255,0.9);
+        font-size: 14px;
+        padding: 0 18px;
+        transition: all 0.25s ease;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(46,125,50,0.08);
+            background: white;
+        }
+
+    .qty-input.is-invalid {
+        border-color: #dc2626;
+        background: rgba(239,68,68,0.05);
+    }
+
+    .stock-badge {
+        display: inline-block;
+        margin-top: 8px;
+        background: rgba(46,125,50,0.08);
+        color: var(--primary);
+        padding: 6px 12px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .error-msg {
+        color: #dc2626;
+        font-size: 11px;
+        font-weight: 700;
+        margin-top: 6px;
+        display: none;
+    }
+
+    /* =========================================================
+               SUMMARY
+            ========================================================= */
+
+    .summary-card {
+        padding: 24px;
+        position: sticky;
+        top: 20px;
+    }
+
+    .summary-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .grand-total {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--primary);
+        letter-spacing: -1px;
+    }
+
+    /* =========================================================
+               TABLE
+            ========================================================= */
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead {
+            background: linear-gradient(180deg, rgba(248,250,249,0.9), rgba(240,245,243,0.9));
+        }
+
+            .table thead th {
+                font-size: 11px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                font-weight: 700;
+                letter-spacing: 1px;
+                border: none;
+                padding: 18px;
+            }
+
+        .table tbody td {
+            padding: 18px;
+            vertical-align: middle;
+            border-color: rgba(0,0,0,0.03);
+        }
+
+    /* =========================================================
+               REMOVE BUTTON
+            ========================================================= */
+
+    .remove-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(239,68,68,0.08);
+        border: none;
+        color: #dc2626;
+        transition: all 0.25s ease;
+    }
+
+        .remove-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(239,68,68,0.15);
+        }
+
+    /* =========================================================
+               EMPTY
+            ========================================================= */
+
+    .empty-state {
+        padding: 5rem 2rem;
+        text-align: center;
+        color: var(--text-muted);
+    }
+
+    /* =========================================================
+               ANIMATION
+            ========================================================= */
+
+    @@keyframes fadeIn {
+
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+</style>
+
+<div class="container-fluid inventory-wrapper">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+
+            <div class="section-title">
+                New Transaction
+            </div>
+
+            <div class="section-sub">
+                Create and manage new nursery sales transactions
+            </div>
+
+        </div>
+
+        <a asp-action="Index"
+           class="btn-secondary-clean">
+
+            <i class="bi bi-arrow-left me-2"></i>
+
+            Back
+
+        </a>
+
+    </div>
+
+    <form asp-action="Create"
+          method="post"
+          id="saleForm"
+          onsubmit="return validateStockOnSubmit()">
+
+        <div class="row g-4">
+
+            <!-- SUMMARY -->
+            <div class="col-lg-3">
+
+                <div class="card-clean summary-card">
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Customer
+                        </label>
+
+                        <select asp-for="CustomerId"
+                                class="form-select"
+                                asp-items="ViewBag.CustomerId">
+
+                            <option value="">Walk-in Customer</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <div class="summary-label">
+                            Total Amount
+                        </div>
+
+                        <div class="grand-total">
+
+                            ₱<span id="grandTotalDisplay">0.00</span>
+
+                        </div>
+
+                        <!-- Insert this between Grand Total and the Submit Button -->
+                        <div class="mb-4">
+                            <label class="form-label">Payment Method</label>
+                            <select name="PaymentMethod" class="form-select" required>
+                                <option value="">-- Select Method --</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Card">Card</option>
+                                <option value="Online">Online</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary-clean w-100">
+
+                        <i class="bi bi-check-circle me-2"></i>
+
+                        Complete Transaction
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="col-lg-9">
+
+                <div class="card-clean">
+
+                    <div class="d-flex justify-content-between align-items-center p-4 border-bottom">
+
+                        <div>
+
+                            <div class="fw-bold">
+                                Order Items
+                            </div>
+
+                            <small class="text-muted">
+                                Add products and quantities
+                            </small>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary-clean"
+                                onclick="addRow()">
+
+                            <i class="bi bi-plus-lg me-2"></i>
+
+                            Add Item
+
+                        </button>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Plant</th>
+                                    <th width="180">Price</th>
+                                    <th width="140">Quantity</th>
+                                    <th width="180">Subtotal</th>
+                                    <th width="60"></th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="itemsTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="emptyState"
+                         class="empty-state"
+                         style="display:none;">
+
+                        <i class="bi bi-cart-x"
+                           style="font-size:3rem; opacity:.25;"></i>
+
+                        <div class="mt-3">
+                            No items added yet
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+    let index = 0;
+
+    const plantsHtml = `
+        @if (ViewBag.PlantsList != null)
+        {
+                foreach (var p in ViewBag.PlantsList)
+                {
+                        <option value="@p.PlantId"
+                                data-price="@p.Price"
+                                data-stock="@p.StockQuantity">
+                            @p.Name
+                        </option>
+                }
+        }
+    `;
+
+    function addRow() {
+
+        document.getElementById("emptyState").style.display = "none";
+
+        const row = `
+
+        <tr class="item-row">
+
+            <td>
+
+                <select name="items[${index}].PlantId"
+                        class="form-select plant-select"
+                        onchange="updatePrice(this)"
+                        required>
+
+                    <option value="">Select Plant</option>
+
+                    ${plantsHtml}
+
+                </select>
+
+                <div class="stock-info-wrapper"></div>
+
+            </td>
+
+            <td>
+
+                <input type="number"
+                       class="form-control price-input"
+                       readonly
+                       value="0.00"
+                       style="background:#f8fafc; font-weight:700;">
+
+            </td>
+
+            <td>
+
+                <input type="number"
+                       name="items[${index}].Quantity"
+                       class="form-control qty-input"
+                       value="1"
+                       min="1"
+                       oninput="calculateRow(this)"
+                       required>
+
+                <div class="error-msg">
+                    Exceeds available stock
+                </div>
+
+            </td>
+
+            <td>
+
+                <input type="number"
+                       class="form-control total-input"
+                       readonly
+                       value="0.00"
+                       style="background:#f8fafc; font-weight:700;">
+
+            </td>
+
+            <td>
+
+                <button type="button"
+                        class="remove-btn"
+                        onclick="removeRow(this)">
+
+                    <i class="bi bi-trash"></i>
+
+                </button>
+
+            </td>
+
+        </tr>`;
+
+        document.getElementById("itemsTable")
+            .insertAdjacentHTML("beforeend", row);
+
+        index++;
+    }
+
+    function updatePrice(select) {
+
+        const selectedOption = select.options[select.selectedIndex];
+
+        const price = selectedOption.getAttribute("data-price") || 0;
+
+        const stock = selectedOption.getAttribute("data-stock") || 0;
+
+        const row = select.closest("tr");
+
+        const infoWrapper = row.querySelector(".stock-info-wrapper");
+
+        if (select.value) {
+
+            infoWrapper.innerHTML =
+                `<span class="stock-badge">
+                    Available: ${stock} units
+                </span>`;
+
+        } else {
+
+            infoWrapper.innerHTML = "";
+
+        }
+
+        row.querySelector(".price-input").value =
+            parseFloat(price).toFixed(2);
+
+        calculateRow(row.querySelector(".qty-input"));
+    }
+
+    function calculateRow(input) {
+
+        const row = input.closest("tr");
+
+        const select = row.querySelector(".plant-select");
+
+        const selectedOption =
+            select.options[select.selectedIndex];
+
+        const price =
+            parseFloat(row.querySelector(".price-input").value) || 0;
+
+        const qty = parseInt(input.value) || 0;
+
+        const stock =
+            selectedOption
+                ? parseInt(selectedOption.getAttribute("data-stock"))
+                : 0;
+
+        const errorMsg = row.querySelector(".error-msg");
+
+        if (select.value !== "" && qty > stock) {
+
+            input.classList.add("is-invalid");
+
+            errorMsg.style.display = "block";
+
+        } else {
+
+            input.classList.remove("is-invalid");
+
+            errorMsg.style.display = "none";
+
+        }
+
+        row.querySelector(".total-input").value =
+            (price * qty).toFixed(2);
+
+        updateGrandTotal();
+    }
+
+    function updateGrandTotal() {
+
+        let grandTotal = 0;
+
+        document.querySelectorAll(".total-input")
+            .forEach(input => {
+
+                grandTotal += parseFloat(input.value) || 0;
+
+            });
+
+        document.getElementById("grandTotalDisplay").innerText =
+            grandTotal.toLocaleString('en-US', {
+                minimumFractionDigits: 2
+            });
+    }
+
+    function validateStockOnSubmit() {
+
+        const invalidInputs =
+            document.querySelectorAll(".qty-input.is-invalid");
+
+        if (invalidInputs.length > 0) {
+
+            alert("Transaction contains errors. Please check stock levels.");
+
+            return false;
+        }
+
+        return true;
+    }
+
+    function removeRow(btn) {
+
+        btn.closest("tr").remove();
+
+        updateGrandTotal();
+
+        if (document.querySelectorAll(".item-row").length === 0) {
+
+            document.getElementById("emptyState").style.display = "block";
+        }
+    }
+
+    window.onload = addRow;
+
+</script>
